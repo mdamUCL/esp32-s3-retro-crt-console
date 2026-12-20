@@ -3,7 +3,7 @@
 A pocket-sized, 3D-printed retro CRT TV game console and media player powered by an **ESP32-S3 N16R8**. Built around a 2.01" rounded-corner IPS color screen, an internal 3W Class-D speaker, wireless Bluetooth LE & wired USB HID gamepad support, a cover-art NES game carousel, 5-slot Save States on MicroSD, and an audio-enabled MJPEG video player.
 
 <p align="center">
-  <img src="media/preview_v45_assembly.png" alt="ESP32-S3 Mini Retro CRT Enclosure CAD Render (v5.1)" width="46%">
+  <img src="media/preview_v51_assembly.png" alt="ESP32-S3 Mini Retro CRT Enclosure CAD Render (2.01-inch JD9853)" width="46%">
   &nbsp;
   <img src="media/concept_2_01_crt.jpg" alt="Mini Retro CRT Console Concept" width="46%">
 </p>
@@ -113,13 +113,13 @@ Connect your PC to the **COM / UART** USB-C port to flash. (Use the native **USB
 ## 3D Printing (`enclosure/` — v5.1)
 
 <p align="center">
-  <img src="media/preview_v4_front_plate.png" alt="Front Bezel Print Plate (2.01-inch JD9853)" width="31%">
+  <img src="media/preview_v51_front_plate.png" alt="Front Bezel Print Plate (2.01-inch JD9853)" width="31%">
   <img src="media/preview_v51_back_40mm_speaker.png" alt="Rear Shell v5.1 (Ø40.6 mm Speaker Ring)" width="31%">
-  <img src="media/preview_v45_cradle_detail.png" alt="Rear Shell v4.5 ESP32-S3 Cradle & USB-C Detail" width="31%">
+  <img src="media/preview_v51_plate.png" alt="Complete v5.1 Build Plate (Front + Knobs + Rear Shell)" width="31%">
 </p>
 
 All enclosure parts are designed in [`enclosure/crt_tv_enclosure.scad`](enclosure/crt_tv_enclosure.scad) (v5.1) for **0% support material**:
-- **Latest v5.1 / v4.5 updates:** `Ø40.6 mm` inner speaker mounting ring for **Ø40.0 mm** speakers (with 3 wide `16 mm` wire/solder cutouts), `28.8 x 48.6 mm` ESP32-S3 drop-in cradle with `2.8 mm` stop barrier, `10.8 mm` USB-C spacing + `0.7 mm` outer plug recess, and `2.01"` JD9853 curved CRT front bezel.
+- **Latest v5.1 design:** Sized for the **2.01" JD9853** curved-corner IPS display (`R8.2` bezel), **Ø40.0 mm** speaker (`Ø40.6 mm` inner mounting ring with 3 wide `16 mm` wire cutouts), `28.8 × 48.6 mm` ESP32-S3 drop-in cradle with `2.8 mm` stop barrier, and `10.8 mm` dual USB-C spacing with outer plug recess.
 - **Nozzle / Layer height:** `0.4 mm` nozzle, `0.20 mm` Structural PLA
 - **Infill:** `15–20%`
 - **Supports:** **None (`0%`)**
