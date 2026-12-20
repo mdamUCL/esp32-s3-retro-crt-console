@@ -3,7 +3,7 @@
 A pocket-sized, 3D-printed retro CRT TV game console and media player powered by an **ESP32-S3 N16R8**. Built around a 2.01" rounded-corner IPS color screen, an internal 3W Class-D speaker, wireless Bluetooth LE & wired USB HID gamepad support, a cover-art NES game carousel, 5-slot Save States on MicroSD, and an audio-enabled MJPEG video player.
 
 <p align="center">
-  <img src="media/preview_v4_assembly.png" alt="ESP32-S3 Mini Retro CRT Enclosure CAD Render" width="46%">
+  <img src="media/preview_v45_assembly.png" alt="ESP32-S3 Mini Retro CRT Enclosure CAD Render (v5.1)" width="46%">
   &nbsp;
   <img src="media/concept_2_01_crt.jpg" alt="Mini Retro CRT Console Concept" width="46%">
 </p>
@@ -54,7 +54,7 @@ esp32-s3-retro-crt-console/
 | 1 | **ESP32-S3 N16R8** | DevKitC-1 with **16 MB Flash, 8 MB PSRAM**, dual USB-C ports |
 | 1 | **2.01" IPS Display** | `240x296` px, **JD9853** driver IC, 8-pin SPI, rounded black glass bezel (`50.8 x 35.05 mm` PCB) |
 | 1 | **MAX98357A I2S Amp** | 3W Class-D mono I2S DAC & amplifier breakout |
-| 1 | **Mini Speaker** | `Ø36–40 mm` round speaker (`4Ω` or `8Ω`, 2–3W) |
+| 1 | **Mini Speaker** | **`Ø40 mm`** round speaker (`4Ω` or `8Ω`, 2–3W) — fits the v5.1 `Ø40.6 mm` inner mounting ring |
 | 1 | **MicroSD Module** | Standard SPI MicroSD reader breakout |
 | 1 | **MicroSD Card** | `4–32 GB` formatted as **FAT32** (`64 GB+` cards must be reformatted to FAT32) |
 | 3 | **Fasteners** | `M2` or `M2.5` self-tapping screws (`10–12 mm`) |
@@ -110,20 +110,21 @@ Connect your PC to the **COM / UART** USB-C port to flash. (Use the native **USB
 
 ---
 
-## 3D Printing (`enclosure/`)
+## 3D Printing (`enclosure/` — v5.1)
 
 <p align="center">
-  <img src="media/preview_v4_front_plate.png" alt="Front Bezel Print Plate" width="31%">
-  <img src="media/preview_v4_back_plate.png" alt="Rear Shell Print Plate" width="31%">
-  <img src="media/preview_slim_right_ports.png" alt="Dual USB-C Cutouts" width="31%">
+  <img src="media/preview_v4_front_plate.png" alt="Front Bezel Print Plate (2.01-inch JD9853)" width="31%">
+  <img src="media/preview_v51_back_40mm_speaker.png" alt="Rear Shell v5.1 (Ø40.6 mm Speaker Ring)" width="31%">
+  <img src="media/preview_v45_cradle_detail.png" alt="Rear Shell v4.5 ESP32-S3 Cradle & USB-C Detail" width="31%">
 </p>
 
-All enclosure parts are designed in [`enclosure/crt_tv_enclosure.scad`](enclosure/crt_tv_enclosure.scad) for **0% support material**:
+All enclosure parts are designed in [`enclosure/crt_tv_enclosure.scad`](enclosure/crt_tv_enclosure.scad) (v5.1) for **0% support material**:
+- **Latest v5.1 / v4.5 updates:** `Ø40.6 mm` inner speaker mounting ring for **Ø40.0 mm** speakers (with 3 wide `16 mm` wire/solder cutouts), `28.8 x 48.6 mm` ESP32-S3 drop-in cradle with `2.8 mm` stop barrier, `10.8 mm` USB-C spacing + `0.7 mm` outer plug recess, and `2.01"` JD9853 curved CRT front bezel.
 - **Nozzle / Layer height:** `0.4 mm` nozzle, `0.20 mm` Structural PLA
 - **Infill:** `15–20%`
 - **Supports:** **None (`0%`)**
 - Ready-to-slice plate: [`enclosure/crt_tv_plate.stl`](enclosure/crt_tv_plate.stl)
-- Pre-sliced Prusa MK4 file: [`enclosure/crt_tv_MK4_PLA.bgcode`](enclosure/crt_tv_MK4_PLA.bgcode)
+- Pre-sliced Prusa MK4 file (updated for v5.1): [`enclosure/crt_tv_MK4_PLA.bgcode`](enclosure/crt_tv_MK4_PLA.bgcode)
 
 ---
 
