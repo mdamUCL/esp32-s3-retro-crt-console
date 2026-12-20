@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro CRT Konsol — Brugermanual</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --ink: #1e2430;
+      --muted: #5a6475;
+      --accent: #d9482b;
+      --accent-dark: #a6321a;
+      --blue: #1d4ed8;
+      --teal: #0f766e;
+      --gold: #d97706;
+      --border: #dcd8cf;
+      --code-bg: #f0eee9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .manual {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(20, 24, 34, 0.08);
+      overflow: hidden;
+    }
+
+    /* Header / Forside-banner */
+    .hero {
+      background: linear-gradient(135deg, #1b2230 0%, #2a3447 100%);
+      color: #ffffff;
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .hero-text .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 6px 0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-text p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+      max-width: 500px;
+    }
+
+    .hero-art {
+      flex-shrink: 0;
+    }
+
+    .content {
+      padding: 28px 34px 36px;
+    }
+
+    h2 {
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+      font-size: 18px;
+      color: #161c28;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: #273043;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: #1e293b;
+      border: 1px solid #e2dfd8;
+    }
+
+    pre {
+      background: #181e29;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin: 8px 0 12px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0;
+    }
+
+    .card {
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent-dark);
+    }
+
+    .specs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 20px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .spec-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .spec-box .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .spec-box .val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 13px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: #232c3d;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    tr:nth-child(even) td {
+      background: #faf9f6;
+    }
+
+    .kbd {
+      display: inline-block;
+      background: #e9e6df;
+      border: 1px solid #c9c3b8;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 700;
+      font-size: 12px;
+      color: #1f2937;
+    }
+
+    .tip, .warn {
+      padding: 11px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 13px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .tip {
+      background: #eff6ff;
+      border-left: 4px solid var(--blue);
+      color: #1e3a8a;
+    }
+
+    .warn {
+      background: #fff7ed;
+      border-left: 4px solid var(--gold);
+      color: #7c2d12;
+    }
+
+    .folder-tree {
+      background: #f8f7f3;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .footer {
+      background: #f1efe9;
+      border-top: 1px solid var(--border);
+      padding: 14px 34px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .section {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm 11mm 11mm 11mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5px;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .manual {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .hero {
+        padding: 16px 22px;
+      }
+      .hero-text h1 {
+        font-size: 24px;
+      }
+      .content {
+        padding: 14px 22px 16px;
+      }
+      .footer {
+        padding: 8px 22px;
+      }
+      h2 {
+        margin: 16px 0 8px;
+        font-size: 16px;
+      }
+      .specs-strip {
+        margin: 10px 0 14px;
+      }
+      th, td {
+        padding: 6px 8px;
+        font-size: 11.5px;
+      }
+      .card {
+        padding: 10px 12px;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="manual">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-text">
+        <div class="badge">Brugermanual &amp; Hardware-guide</div>
+        <h1>ESP32-S3 Retro CRT Konsol</h1>
+        <p>Kompakt retro TV-spillekonsol og medieafspiller med 2,01" farveskærm, indbygget 3W højtaler, Bluetooth &amp; USB gamepad samt Save States på MicroSD-kort.</p>
+      </div>
+      <div class="hero-art">
+        <!-- Stiliseret SVG-illustration af Mini CRT TV'et -->
+        <svg width="146" height="118" viewBox="0 0 146 118" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fødder -->
+          <polygon points="26,102 35,102 32,114 23,114" fill="#6b4423"/>
+          <polygon points="111,102 120,102 123,114 114,114" fill="#6b4423"/>
+          <!-- Kabinet -->
+          <rect x="6" y="8" width="134" height="96" rx="10" fill="#ebe7dc" stroke="#cfd2d8" stroke-width="2"/>
+          <!-- Skærm-bezel & aktivt IPS-område -->
+          <rect x="15" y="18" width="84" height="72" rx="14" fill="#10151f" stroke="#2f3644" stroke-width="2"/>
+          <rect x="20" y="23" width="74" height="62" rx="10" fill="#1d4ed8"/>
+          <rect x="20" y="23" width="74" height="12" rx="3" fill="#232f46"/>
+          <text x="57" y="32" text-anchor="middle" font-family="monospace" font-size="7" font-weight="bold" fill="#ffffff">RETRO KONSOL</text>
+          <rect x="25" y="39" width="64" height="10" rx="2" fill="#d9482b" stroke="#ffffff" stroke-width="0.8"/>
+          <text x="30" y="46.5" font-family="monospace" font-size="6.5" font-weight="bold" fill="#ffffff">&gt; SPIL (NES)</text>
+          <rect x="25" y="52" width="64" height="9" rx="2" fill="#222c3f"/>
+          <text x="32" y="58.5" font-family="monospace" font-size="6" fill="#cbd5e1">VIDEOER</text>
+          <rect x="25" y="64" width="64" height="9" rx="2" fill="#222c3f"/>
+          <text x="32" y="70.5" font-family="monospace" font-size="6" fill="#cbd5e1">CONTROLLER</text>
+          <!-- Drejeknapper -->
+          <circle cx="118" cy="34" r="10" fill="#2d2b2a" stroke="#52525b" stroke-width="1.5"/>
+          <line x1="118" y1="26" x2="118" y2="42" stroke="#71717a" stroke-width="2"/>
+          <circle cx="118" cy="59" r="10" fill="#2d2b2a" stroke="#52525b" stroke-width="1.5"/>
+          <line x1="112" y1="53" x2="124" y2="65" stroke="#71717a" stroke-width="2"/>
+          <!-- Højtaler-riller -->
+          <rect x="110" y="76" width="16" height="2.5" rx="1.2" fill="#1e2430"/>
+          <rect x="110" y="81" width="16" height="2.5" rx="1.2" fill="#1e2430"/>
+          <rect x="110" y="86" width="16" height="2.5" rx="1.2" fill="#1e2430"/>
+          <rect x="110" y="91" width="16" height="2.5" rx="1.2" fill="#1e2430"/>
+        </svg>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- HURTIGT OVERBLIK -->
+      <div class="specs-strip">
+        <div class="spec-box">
+          <div class="label">Processor</div>
+          <div class="val">ESP32-S3 N16R8</div>
+        </div>
+        <div class="spec-box">
+          <div class="label">Skærm</div>
+          <div class="val">2,01" IPS (296×240)</div>
+        </div>
+        <div class="spec-box">
+          <div class="label">Lyd</div>
+          <div class="val">MAX98357A + Ø36 mm</div>
+        </div>
+        <div class="spec-box">
+          <div class="label">Controller</div>
+          <div class="val">BLE &amp; USB HID</div>
+        </div>
+      </div>
+
+      <h2>1. Kom hurtigt i gang</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tilslutning og strøm</h3>
+          <ol>
+            <li>Sæt et <strong>FAT32-formateret MicroSD-kort</strong> med spil/videoer i kortlæseren.</li>
+            <li>Tilslut et USB-C kabel til strøm (5V USB-oplader eller PC) i én af de to USB-C porte på højre side af TV'et.</li>
+            <li>Konsollen tænder straks og viser hovedmenuen <strong>RETRO KONSOL</strong>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Tilslutning af controller</h3>
+          <ul>
+            <li><strong>Trådløs Bluetooth (BLE):</strong> Tænd din controller i parringsmode (f.eks. iPega PG-9083S i iOS/DirectPlay eller standard HID-mode). Konsollen scanner automatisk og forbinder af sig selv.</li>
+            <li><strong>Kablet USB-controller:</strong> Sæt USB-controlleren (via USB-C til USB-A adapter) i ESP32'erens native <code>USB</code>-port.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Nødstyring uden controller:</strong> Du kan altid bruge den fysiske <code>BOOT</code>-knap på ESP32-boardet til menu-navigation:
+        <strong>Kort tryk</strong> (&lt; 0,5 sek.) skifter punkt/næste spil &bull; <strong>Langt tryk</strong> (&gt; 0,6 sek.) svarer til OK/Start &bull; <strong>Meget langt tryk</strong> (&gt; 1,6 sek. i lister) går tilbage.
+      </div>
+
+      <h2>2. Hovedmenuen</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 26%;">Menupunkt</th>
+            <th>Funktion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SPIL (NES)</strong></td>
+            <td>Åbner den grafiske <strong>Cover-Karrusel</strong> med alle dine <code>.nes</code>-spil fra SD-kortet. Bladr med <span class="kbd">Venstre</span> / <span class="kbd">Højre</span> (eller <span class="kbd">Op</span> / <span class="kbd">Ned</span>), og tryk <span class="kbd">A</span> / <span class="kbd">Start</span> for at spille.</td>
+          </tr>
+          <tr>
+            <td><strong>VIDEOER</strong></td>
+            <td>Viser listen over dine <code>.avi</code> og <code>.mjpeg</code> videofiler på SD-kortet.</td>
+          </tr>
+          <tr>
+            <td><strong>INDSTIL CONTROLLER</strong></td>
+            <td>Åbner <strong>Knap-guiden</strong> (8 trin til D-pad, A, B, Select og Start), hvis en ny controller har byttet om på knapperne. Indstillingen gemmes fast i Flash. Herfra kan du også nulstille til fabriksstandard.</td>
+          </tr>
+          <tr>
+            <td><strong>USB OVERFOERSEL</strong></td>
+            <td>Genstarter konsollen som et USB-drev (<code>ESP32-S3 Retro-Console</code>), når den sidder i PC'en via den native <code>USB</code>-port. Så kan du kopiere spil, covers og videoer direkte til SD-kortet uden at tage det ud.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-break"></div>
+
+      <h2>3. Spil, Save States &amp; Knap-oversigt</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Spil-Menu inde i spil (<span class="kbd">Select</span> + <span class="kbd">Start</span>)</h3>
+          <p>Tryk <strong><span class="kbd">Select</span> + <span class="kbd">Start</span></strong> samtidig mens du spiller for at pause spillet og åbne <strong>SPIL-MENU</strong>:</p>
+          <ul>
+            <li><strong>Fortsaet spil:</strong> Lukker menuen og spiller videre.</li>
+            <li><strong>Slot: &lt; 0..4 &gt; [GEMT / Tom]:</strong> Skift mellem 5 save-slots med <span class="kbd">Venstre</span> / <span class="kbd">Højre</span>. Viser automatisk om der er gemt noget i det valgte slot.</li>
+            <li><strong>Gem State:</strong> Gemmer hele spillets præcise tilstand (position, liv, fjender, hukommelse) til SD-kortet som <code>.ss0</code>–<code>.ss4</code>.</li>
+            <li><strong>Hent State:</strong> Indlæser øjeblikkeligt det gemte state og fortsætter præcis hvor du slap.</li>
+            <li><strong>Lydstyrke:</strong> Juster højtaleren fra <code>0%</code> til <code>100%</code> med <span class="kbd">Venstre</span> / <span class="kbd">Højre</span>.</li>
+            <li><strong>Afslut til hovedmenu:</strong> Gemmer evt. batteri-save og genstarter til hovedmenuen.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hurtiggenveje direkte under spil</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Kombination</th>
+                <th>Handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="kbd">Select</span> + <span class="kbd">Start</span></td>
+                <td>Åbn Spil-Menu (Save / Load State)</td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Start</span> + <span class="kbd">X</span> / <span class="kbd">Op</span></td>
+                <td>Skru op for lyden (+10%)</td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Start</span> + <span class="kbd">Y</span> / <span class="kbd">Ned</span></td>
+                <td>Skru ned for lyden (-10%)</td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Start</span> + <span class="kbd">A</span> (0,2 sek.)</td>
+                <td>Afslut spil og gå til hovedmenu</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 0;">
+            <strong>Automatisk Zelda-save (<code>.sav</code>):</strong> Spil med indbygget batteri-RAM gemmer automatisk deres almindelige savefil på SD-kortet ca. 1,5 sekund efter du gemmer i spillet, samt når du afslutter til hovedmenuen.
+          </p>
+        </div>
+      </div>
+
+      <h2>4. SD-kort mapper, Covers &amp; Videoer</h2>
+      <p>SD-kortet skal være formateret som <strong>FAT32</strong>. Konsollen opretter selv standardmapperne ved første opstart:</p>
+      <div class="folder-tree">
+        MicroSD (FAT32)<br>
+        ├── <strong>/roms/</strong><br>
+        │   ├── Legend of Zelda.nes &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#64748b"># Selve NES-spillet (.nes)</span><br>
+        │   ├── Legend of Zelda.sav &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#64748b"># Spillets eget batteri-save (oprettes automatisk)</span><br>
+        │   └── Legend of Zelda.ss0 &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#64748b"># Save States fra Spil-Menuen (.ss0 - .ss4)</span><br>
+        ├── <strong>/covers/</strong><br>
+        │   └── Legend of Zelda.jpg &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#64748b"># Coverbillede (160x144 Baseline JPG — kan også ligge i /roms/)</span><br>
+        └── <strong>/videos/</strong><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── film_esp32.avi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#64748b"># Videoer i 296x240 MJPEG + PCM-lyd (.avi / .mjpeg)</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Spil-covers (<code>.jpg</code>)</h3>
+          <p>Coverbilledet skal have <strong>præcis samme navn</strong> som <code>.nes</code>-filen og være gemt som <strong>Baseline JPEG</strong> (<code>160 × 144 pixels</code>). Mangler et cover, tegner konsollen automatisk en retro NES-spilkassette med spillets titel.</p>
+          <p style="margin-bottom:0;">Brug medfølgende <code>cover_converter.html</code> i din browser til nemt at lave færdige covers fra ethvert billede.</p>
+        </div>
+        <div class="card">
+          <h3>Videoafspiller (<code>.avi</code> med lyd)</h3>
+          <p><strong>Styring under video:</strong> <span class="kbd">A</span> = Pause / Genoptag &bull; <span class="kbd">B</span> eller <span class="kbd">Start</span>+<span class="kbd">A</span> = Stop &bull; <span class="kbd">Start</span>+<span class="kbd">X/Y</span> = Lydstyrke.</p>
+          <p style="margin-bottom:0;">Brug medfølgende <code>video_converter.html</code> i din browser (eller FFmpeg nedenfor) for at konvertere MP4/WebM til <strong>296×240 MJPEG + 22050 Hz PCM-lyd</strong>:</p>
+        </div>
+      </div>
+
+      <pre>ffmpeg -i input.mp4 -vf "scale=296:240:force_original_aspect_ratio=increase,crop=296:240,fps=18" -c:v mjpeg -pix_fmt yuvj420p -q:v 7 -c:a pcm_s16le -ar 22050 -ac 1 output.avi</pre>
+
+      <div class="page-break"></div>
+
+      <h2>5. Hardware-diagram &amp; Pin-forbindelser (ESP32-S3 N16R8)</h2>
+      <p>Skærmen og MicroSD-kortet deler den samme SPI-bus (<code>FSPI</code>), mens forstærkeren bruger dedikeret I2S-lyd:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Komponent</th>
+            <th>Modul-pin</th>
+            <th>ESP32-S3 Pin</th>
+            <th>Bemærkning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="7"><strong>2,01" JD9853 Skærm</strong><br>(240×296 IPS SPI)</td>
+            <td>GND</td>
+            <td>GND</td>
+            <td>Fælles stel</td>
+          </tr>
+          <tr>
+            <td>VCC &amp; BLK (LED)</td>
+            <td><strong>3.3V</strong></td>
+            <td><strong>Vigtigt:</strong> Brug 3.3V (ikke 5V!) til både VCC og BLK</td>
+          </tr>
+          <tr>
+            <td>SCL (SCK)</td>
+            <td>GPIO 12</td>
+            <td>Delt SPI Clock (40 MHz i SPI_MODE0)</td>
+          </tr>
+          <tr>
+            <td>SDA (MOSI)</td>
+            <td>GPIO 11</td>
+            <td>Delt SPI Data ud</td>
+          </tr>
+          <tr>
+            <td>RES (RST)</td>
+            <td>GPIO 4</td>
+            <td>Hardware Reset</td>
+          </tr>
+          <tr>
+            <td>DC (RS)</td>
+            <td>GPIO 8</td>
+            <td>Data / Command</td>
+          </tr>
+          <tr>
+            <td>CS</td>
+            <td>GPIO 10</td>
+            <td>Skærm Chip Select</td>
+          </tr>
+          <tr>
+            <td rowspan="4"><strong>MicroSD Kortlæser</strong><br>(Delt SPI-bus)</td>
+            <td>CS</td>
+            <td>GPIO 9</td>
+            <td>SD-kort Chip Select</td>
+          </tr>
+          <tr>
+            <td>SCK / MOSI / MISO</td>
+            <td>GPIO 12 / 11 / 13</td>
+            <td>Intern pull-up aktiveret på MISO (GPIO 13)</td>
+          </tr>
+          <tr>
+            <td>VCC</td>
+            <td>5V eller 3.3V</td>
+            <td>Brug 5V hvis kortlæseren har spændingsregulator (AMS1117), ellers 3.3V</td>
+          </tr>
+          <tr>
+            <td>GND</td>
+            <td>GND</td>
+            <td>Fælles stel</td>
+          </tr>
+          <tr>
+            <td rowspan="4"><strong>MAX98357A I2S Lyd</strong><br>(3W Class D + Ø36 mm)</td>
+            <td>Vin / GND</td>
+            <td>5V / GND</td>
+            <td>5V giver kraftigst lyd (virker fra 2.5V–5.5V)</td>
+          </tr>
+          <tr>
+            <td>BCLK</td>
+            <td>GPIO 5</td>
+            <td>I2S Bit Clock</td>
+          </tr>
+          <tr>
+            <td>LRC (WCLK)</td>
+            <td>GPIO 6</td>
+            <td>I2S Left/Right Word Clock</td>
+          </tr>
+          <tr>
+            <td>DIN</td>
+            <td>GPIO 7</td>
+            <td>I2S Digital Lyd ind (GAIN &amp; SD uforbundne = 9 dB aktiv)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6. Fejlfinding</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>SD-kort / USB Disk Mode</h3>
+          <ul>
+            <li><strong>"SD mount fejl!":</strong> Kontroller at kortet er formateret som <strong>FAT32</strong> (kort på 64 GB+ er ofte exFAT fra fabrikken og skal omformateres). Tjek også om SD-modulet kræver 5V i stedet for 3.3V.</li>
+            <li><strong>USB Disk Mode dukker ikke op på PC:</strong> Sørg for at USB-kablet sidder i ESP32'erens <strong>native <code>USB</code>-port</strong> (ikke <code>COM/UART</code>) og er et datakabel.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Skærm &amp; Controller</h3>
+          <ul>
+            <li><strong>Skærm lyser uden billede:</strong> Tjek at skærmens <code>VCC</code> sidder på <strong>3.3V</strong> (ved 5V virker 3.3V datasignaler ikke), samt ledningerne på GPIO 4, 8 og 10.</li>
+            <li><strong>Controller reagerer forkert:</strong> Gå ind i <strong>INDSTIL CONTROLLER</strong> &rarr; <strong>Start knap-guide</strong> med <code>BOOT</code>-knappen (kort tryk = flyt, langt tryk = vælg).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn">
+        <strong>Arduino IDE opsætning ved opdatering af firmware:</strong> Board: <em>ESP32S3 Dev Module</em> &bull; Flash Mode: <em>QIO 80MHz</em> &bull; Flash Size: <em>16MB (128Mb)</em> &bull; PSRAM: <em>QSPI PSRAM</em> &bull; USB Mode: <em>Hardware CDC and JTAG</em>.
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>ESP32-S3 Retro CRT Konsol &bull; Kabinet: 70,4 × 58,0 × 45,0 mm</span>
+      <span>Firmware: sketch_sep30a.ino</span>
+    </footer>
+  </div>
+</body>
+</html>

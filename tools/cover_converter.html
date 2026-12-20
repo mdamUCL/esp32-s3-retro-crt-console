@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32-S3 Retro Konsol - Cover Konverter (160x144 Baseline JPG)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #12131a;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      margin: 0;
+    }
+    .card {
+      background: #1e202b;
+      border: 2px solid #33384d;
+      border-radius: 12px;
+      padding: 25px 35px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #f97316;
+    }
+    p {
+      color: #b0b8c8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .drop-zone {
+      display: block;
+      border: 2px dashed #f97316;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 12px 0;
+      cursor: pointer;
+      background: #171922;
+      transition: 0.2s;
+    }
+    .drop-zone:hover {
+      background: #222634;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0;
+      text-align: left;
+      align-items: center;
+    }
+    .row label {
+      font-size: 13px;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .nes-pick {
+      background: #334155;
+      color: #e2e8f0;
+      border: 1px solid #64748b;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-top: 18px;
+    }
+    canvas {
+      border: 3px solid #d946ef;
+      border-color: #ef4444;
+      border-radius: 6px;
+      background: #000;
+      margin-top: 10px;
+      box-shadow: 0 0 0 2px #fff;
+    }
+    button.download-btn {
+      background: #f97316;
+      color: #111;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 16px;
+      width: 100%;
+    }
+    button.download-btn:disabled {
+      background: #444;
+      color: #888;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #38bdf8;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎮 ESP32-S3 Spil-Cover Konverter</h1>
+    <p>Vælg ethvert coverbillede (<b>.png</b>, <b>.webp</b>, <b>.jpg</b>). Værktøjet skalerer det til <b>160x144 Baseline JPEG (.jpg)</b>, så det passer direkte ind i konsollens cover-karrusel i <code>/roms</code> eller <code>/covers</code>!</p>
+
+    <label class="drop-zone" for="imgInput">
+      🖼️ <b>1. Klik her for at vælge et coverbillede (.png / .webp / .jpg)</b>
+      <input type="file" id="imgInput" accept="image/*" style="display:none">
+    </label>
+
+    <div class="row">
+      <label>
+        2. Spillets navn (skal matche din <code>.nes</code>-fil):
+        <input type="text" id="gameNameInput" placeholder="f.eks. Legend of Zelda">
+      </label>
+      <label class="nes-pick" for="nesInput">
+        📂 Hent navn fra .nes fil
+        <input type="file" id="nesInput" accept=".nes" style="display:none">
+      </label>
+    </div>
+
+    <div class="row">
+      <label>
+        Tilpasning:
+        <select id="fitSelect">
+          <option value="cover" selected>Udfyld hele rammen (160x144 Crop)</option>
+          <option value="contain">Vis hele boksen (160x144 Contain)</option>
+          <option value="stretch">Stræk til 160x144</option>
+        </select>
+      </label>
+      <label>
+        JPEG-kvalitet:
+        <select id="qualSelect">
+          <option value="0.85" selected>Høj (85% - ~8 KB)</option>
+          <option value="0.92">Ultra (92% - ~12 KB)</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:6px;">Forhåndsvisning på konsollen (160x144 px):</div>
+      <canvas id="coverCanvas" width="160" height="144"></canvas>
+    </div>
+
+    <div class="status" id="statusText">Venter på coverbillede...</div>
+    <button class="download-btn" id="downloadBtn" disabled>Download Cover (.jpg) til SD-kort</button>
+  </div>
+
+  <script>
+    const COVER_W = 160;
+    const COVER_H = 144;
+
+    const imgInput = document.getElementById('imgInput');
+    const nesInput = document.getElementById('nesInput');
+    const gameNameInput = document.getElementById('gameNameInput');
+    const fitSelect = document.getElementById('fitSelect');
+    const qualSelect = document.getElementById('qualSelect');
+    const canvas = document.getElementById('coverCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusText = document.getElementById('statusText');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let loadedImg = null;
+
+    nesInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      gameNameInput.value = f.name.replace(/\.[^/.]+$/, "");
+      updatePreview();
+    });
+
+    imgInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (!gameNameInput.value.trim()) {
+        gameNameInput.value = f.name.replace(/\.[^/.]+$/, "");
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          updatePreview();
+          downloadBtn.disabled = false;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(f);
+    });
+
+    fitSelect.addEventListener('change', updatePreview);
+    qualSelect.addEventListener('change', updatePreview);
+
+    function updatePreview() {
+      ctx.fillStyle = "#081020";
+      ctx.fillRect(0, 0, COVER_W, COVER_H);
+      if (!loadedImg) return;
+
+      const iw = loadedImg.width;
+      const ih = loadedImg.height;
+      const fit = fitSelect.value;
+
+      if (fit === 'stretch') {
+        ctx.drawImage(loadedImg, 0, 0, COVER_W, COVER_H);
+      } else {
+        const scale = (fit === 'cover')
+          ? Math.max(COVER_W / iw, COVER_H / ih)
+          : Math.min(COVER_W / iw, COVER_H / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (COVER_W - dw) / 2;
+        const dy = (COVER_H - dh) / 2;
+        ctx.drawImage(loadedImg, dx, dy, dw, dh);
+      }
+
+      const name = (gameNameInput.value.trim() || "cover") + ".jpg";
+      statusText.textContent = `Klar! Gemmes som "${name}" (lægges i /roms eller /covers på SD-kortet)`;
+    }
+
+    downloadBtn.addEventListener('click', () => {
+      if (!loadedImg) return;
+      updatePreview();
+      const quality = parseFloat(qualSelect.value);
+      const jpgUrl = canvas.toDataURL('image/jpeg', quality);
+      const baseName = gameNameInput.value.trim() || "cover";
+      const a = document.createElement('a');
+      a.href = jpgUrl;
+      a.download = `${baseName}.jpg`;
+      a.click();
+      statusText.textContent = `Downloadede ${baseName}.jpg! Kopiér den til /roms eller /covers på SD-kortet.`;
+    });
+  </script>
+</body>
+</html>

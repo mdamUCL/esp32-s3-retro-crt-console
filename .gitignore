@@ -1,0 +1,19 @@
+# Arduino IDE / build artifacts
+build/
+*.bin
+*.elf
+*.map
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.bak
+.vscode/
+
+# Personal SD card ROMs / saves if ever placed locally
+*.nes
+*.sav
+*.ss[0-9]
