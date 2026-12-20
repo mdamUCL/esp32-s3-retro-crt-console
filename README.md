@@ -148,10 +148,19 @@ Format your MicroSD card as **FAT32**. The console automatically creates:
 
 ---
 
-## Credits & License
+## Credits, Acknowledgments & Licenses
 
-- NES emulation wrapper & audio architecture adapted from [`espressif/esp32-nesemu`](https://github.com/espressif/esp32-nesemu), [`moononournation/esp_8_bit`](https://github.com/moononournation/esp_8_bit), and [`arduino-nofrendo`](https://github.com/moononournation/arduino-nofrendo).
-- Display rendering powered by [`Arduino_GFX`](https://github.com/moononournation/Arduino_GFX).
-- Wireless & wired gamepad stacks powered by [`NimBLE-Arduino`](https://github.com/h2zero/NimBLE-Arduino) and [`EspUsbHost`](https://github.com/tanakamasayuki/EspUsbHost).
+This project builds upon several outstanding open-source projects and hardware libraries. Full attribution and license details are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md):
 
-Released under the [MIT License](LICENSE).
+| Component / Project | Author / Maintainer | Role in This Project | License |
+| --- | --- | --- | --- |
+| [**Nofrendo**](https://github.com/moononournation/arduino-nofrendo) | **Matthew Conte** (original) & **Chen Liang (`moononournation`)** (Arduino port) | Core NES CPU/PPU/APU emulator & Save State engine | LGPL-2.1 |
+| [**esp32-nesemu**](https://github.com/espressif/esp32-nesemu) | **Espressif Systems** | Base OS/SD/Nofrendo glue code (`osd.c` rewrite base) | Nofrendo / MIT |
+| [**esp_8_bit**](https://github.com/moononournation/esp_8_bit) | **Chen Liang (`moononournation`)** | I2S audio driver architecture (`sound.c` rewrite base) | MIT |
+| [**Arduino_GFX**](https://github.com/moononournation/Arduino_GFX) | **Chen Liang (`moononournation`)** | High-speed SPI display rendering (`JD9853` / `ST7789`) | MIT |
+| [**NimBLE-Arduino**](https://github.com/h2zero/NimBLE-Arduino) | **Ryan Powell (`h2zero`)** / **Apache Mynewt** | Bluetooth Low Energy (BLE) HID gamepad stack | Apache-2.0 |
+| [**EspUsbHost**](https://github.com/tanakamasayuki/EspUsbHost) | **Masayuki Tanaka (`tanakamasayuki`)** | ESP32-S3 USB Host HID driver for wired gamepads | MIT |
+| [**arduino-esp32**](https://github.com/espressif/arduino-esp32) | **Espressif Systems** | ESP32-S3 core, `SD`, `SPI`, `Preferences`, `USBMSC` | LGPL-2.1 |
+| [**TJpgDec**](http://elm-chan.org/fsw/tjpgd/00index.html) | **ChaN** | ROM-embedded JPEG decoder (`tjpgd.h`) for covers & MJPEG video | Free / BSD-style |
+
+Original code in this repository (custom CRT UI, Save State menu, controller calibrator, video player, OpenSCAD enclosure, manuals, and HTML converter tools) is released under the [MIT License](LICENSE). Third-party libraries and Nofrendo-derived components remain under their respective licenses ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
